@@ -1,6 +1,6 @@
 # Sony Projector
 
-Sony Projector-Integration für Gladys Assistant.
+Sony-Projektoren: ein-, ausschalten und Status im lokalen Netzwerk abfragen
 
 ## Installation
 
@@ -10,11 +10,23 @@ Sony Projector-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Aktivieren Sie im Projektormenü die Netzwerksteuerung (PJ Talk / SDCP) und vergeben Sie eine feste IP-Adresse. Öffnen Sie dann den Tab **Konfiguration** der Integration:
+
+- **Adresse des Projektors**: IP-Adresse oder Hostname des Projektors (erforderlich).
+- **SDCP-Port**: standardmäßig 53484.
+- **Aktualisierungsintervall**: wie oft der Status gelesen wird, mindestens 60 Sekunden.
+
+Mit **Verbindung testen** prüfen Sie, ob der Projektor antwortet. Alles bleibt in Ihrem lokalen Netzwerk: keine Cloud, kein Konto.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Starten Sie in Gladys eine Suche und fügen Sie das Gerät **Sony Projector** hinzu: Sein Schalter **Power** schaltet den Projektor ein oder aus und folgt seinem tatsächlichen Zustand (Aufwärmen zählt als eingeschaltet).
+
+## Szenen und Dashboards
+
+- Auslöser: **Projektor-Stromstatus geändert** (Filter auf den neuen Zustand; Variablen `state` und `status`: standby, warming_up, on, cooling_down) und **Projektor nicht erreichbar**.
+- Aktionen: **Projektor einschalten**, **Projektor ausschalten** und **Projektorstatus lesen**, die `state` und `status` zurückgeben.
+- Widget **Projektor**: die aktuelle Phase mit Schaltflächen zum Ein- und Ausschalten.
 
 ## Hilfe
 

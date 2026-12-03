@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Sony Projector integration, created from the Gladys JavaScript template.
+- First version of the Sony Projector integration, created from the Gladys JavaScript template: turn a Sony projector on or off and read its state locally over SDCP (power switch, polled state).
+- Scene triggers `power_changed` and `projector_unreachable`, scene actions `turn_on`, `turn_off` and `refresh_status`, and a `projector` dashboard widget.
+- "Test the connection" button in the configuration; manifest texts in English, French, German and Spanish.
+
+### Changed
+
+- The SDK was already at its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, weather driver, demo scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-sony-projector/commits/main

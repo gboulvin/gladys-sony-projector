@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b1020"/>
+  <polygon points="470,230 800,90 800,444 470,300" fill="#ffffff" opacity="0.12"/>
+  <rect x="640" y="130" width="130" height="270" rx="6" fill="#ffffff" opacity="0.9"/>
+  <rect x="80" y="190" width="400" height="150" rx="24" fill="#e8ebf2"/>
+  <rect x="80" y="190" width="400" height="30" rx="14" fill="#c9cfdd"/>
+  <circle cx="400" cy="265" r="48" fill="#1a2240"/>
+  <circle cx="400" cy="265" r="32" fill="#4aa8ff"/>
+  <circle cx="390" cy="255" r="10" fill="#ffffff" opacity="0.7"/>
+  <rect x="120" y="250" width="120" height="12" rx="6" fill="#9aa3b8"/>
+  <rect x="120" y="274" width="80" height="12" rx="6" fill="#9aa3b8"/>
+  <circle cx="440" cy="318" r="0" fill="none"/>
+  <rect x="130" y="340" width="30" height="22" fill="#9aa3b8"/>
+  <rect x="400" y="340" width="30" height="22" fill="#9aa3b8"/>
+  <text x="80" y="450" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff">Sony Projector</text>
+  <text x="82" y="492" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#9db4e6">Gladys Assistant · local network</text>
+</svg>
