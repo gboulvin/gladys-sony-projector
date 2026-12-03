@@ -10,11 +10,23 @@ Sony video projectors: turn on, turn off and get status over the network
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Enable the network control (PJ Talk / SDCP) in the projector menu and give it a fixed IP address. Then open the **Configuration** tab of the integration:
+
+- **Projector address**: the IP address or host name of the projector (required).
+- **SDCP port**: 53484 by default.
+- **Refresh interval**: how often the state is read, 60 seconds minimum.
+
+Use **Test the connection** to check that the projector answers. Everything stays on your local network: no cloud, no account.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Run a scan in Gladys and add the **Sony Projector** device: its **Power** switch turns the projector on or off and follows its real state (warming up counts as on).
+
+## Scenes and dashboards
+
+- Triggers: **Projector power changed** (filter on the new state; variables `state` and `status`: standby, warming_up, on, cooling_down) and **Projector unreachable**.
+- Actions: **Turn the projector on**, **Turn the projector off** and **Read the projector status**, which return `state` and `status`.
+- Widget **Projector**: the current phase, with turn on and turn off buttons.
 
 ## Help
 

@@ -4,175 +4,327 @@
   "name": "Sony Projector",
   "description": {
     "en": "Sony video projectors: turn on, turn off and get status over the network",
-    "fr": "Intégration Sony Projector pour Gladys Assistant.",
-    "de": "Sony Projector-Integration für Gladys Assistant.",
-    "es": "Integración de Sony Projector para Gladys Assistant."
+    "fr": "Projecteurs Sony : allumer, éteindre et lire l'état via le réseau local",
+    "de": "Sony-Projektoren: ein-, ausschalten und Status im lokalen Netzwerk abfragen",
+    "es": "Proyectores Sony: encender, apagar y consultar el estado por la red local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-sony-projector:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-sony-projector/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the IP address of your Sony projector. In its menu, enable the network control (PJ Talk / SDCP) and give it a fixed address.",
+        "fr": "Saisissez l'adresse IP de votre projecteur Sony. Dans son menu, activez le contrôle réseau (PJ Talk / SDCP) et donnez-lui une adresse fixe.",
+        "de": "Geben Sie die IP-Adresse Ihres Sony-Projektors ein. Aktivieren Sie im Menü die Netzwerksteuerung (PJ Talk / SDCP) und vergeben Sie eine feste Adresse.",
+        "es": "Introduzca la dirección IP de su proyector Sony. En su menú, active el control de red (PJ Talk / SDCP) y asígnele una dirección fija."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Projector address",
+        "fr": "Adresse du projecteur",
+        "de": "Adresse des Projektors",
+        "es": "Dirección del proyector"
+      },
+      "description": {
+        "en": "IP address or host name of the projector on your network.",
+        "fr": "Adresse IP ou nom d'hôte du projecteur sur votre réseau.",
+        "de": "IP-Adresse oder Hostname des Projektors in Ihrem Netzwerk.",
+        "es": "Dirección IP o nombre de host del proyector en su red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "SDCP port",
+        "fr": "Port SDCP",
+        "de": "SDCP-Port",
+        "es": "Puerto SDCP"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "TCP port of the projector control protocol (53484 by default).",
+        "fr": "Port TCP du protocole de contrôle du projecteur (53484 par défaut).",
+        "de": "TCP-Port des Steuerungsprotokolls des Projektors (standardmäßig 53484).",
+        "es": "Puerto TCP del protocolo de control del proyector (53484 por defecto)."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 53484,
+      "min": 1,
+      "max": 65535
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the projector state is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'état du projecteur, en secondes (une minute minimum).",
+        "de": "Wie oft der Projektorstatus gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del estado del proyector, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "power_changed",
+      "label": {
+        "en": "Projector power changed",
+        "fr": "Alimentation du projecteur modifiée",
+        "de": "Projektor-Stromstatus geändert",
+        "es": "Estado de energía del proyector cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The projector was turned on, turned off or changed phase.",
+        "fr": "Le projecteur s'est allumé, éteint ou a changé de phase.",
+        "de": "Der Projektor wurde ein- oder ausgeschaltet oder hat die Phase gewechselt.",
+        "es": "El proyector se encendió, se apagó o cambió de fase."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "state",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "State (on/off)",
+            "fr": "État (on/off)",
+            "de": "Zustand (on/off)",
+            "es": "Estado (on/off)"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Phase (standby, warming_up, on, cooling_down)",
+            "fr": "Phase (standby, warming_up, on, cooling_down)",
+            "de": "Phase (standby, warming_up, on, cooling_down)",
+            "es": "Fase (standby, warming_up, on, cooling_down)"
+          }
         }
       ]
+    },
+    {
+      "key": "projector_unreachable",
+      "label": {
+        "en": "Projector unreachable",
+        "fr": "Projecteur injoignable",
+        "de": "Projektor nicht erreichbar",
+        "es": "Proyector inaccesible"
+      },
+      "description": {
+        "en": "The projector stopped answering on the network.",
+        "fr": "Le projecteur ne répond plus sur le réseau.",
+        "de": "Der Projektor antwortet im Netzwerk nicht mehr.",
+        "es": "El proyector ha dejado de responder en la red."
+      }
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "turn_on",
+      "label": {
+        "en": "Turn the projector on",
+        "fr": "Allumer le projecteur",
+        "de": "Projektor einschalten",
+        "es": "Encender el proyector"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Turn the projector on; it warms up first.",
+        "fr": "Allume le projecteur ; il démarre d'abord.",
+        "de": "Schaltet den Projektor ein; er startet zuerst.",
+        "es": "Enciende el proyector; primero arranca."
       },
       "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State (on/off)",
+            "fr": "État (on/off)",
+            "de": "Zustand (on/off)",
+            "es": "Estado (on/off)"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Phase",
+            "fr": "Phase",
+            "de": "Phase",
+            "es": "Fase"
+          }
+        }
+      ]
+    },
+    {
+      "key": "turn_off",
+      "label": {
+        "en": "Turn the projector off",
+        "fr": "Éteindre le projecteur",
+        "de": "Projektor ausschalten",
+        "es": "Apagar el proyector"
+      },
+      "description": {
+        "en": "Put the projector in standby; it cools down first.",
+        "fr": "Met le projecteur en veille ; il refroidit d'abord.",
+        "de": "Schaltet den Projektor in Standby; er kühlt zuerst ab.",
+        "es": "Pone el proyector en espera; primero se enfría."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State (on/off)",
+            "fr": "État (on/off)",
+            "de": "Zustand (on/off)",
+            "es": "Estado (on/off)"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Phase",
+            "fr": "Phase",
+            "de": "Phase",
+            "es": "Fase"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Read the projector status",
+        "fr": "Lire l'état du projecteur",
+        "de": "Projektorstatus lesen",
+        "es": "Leer el estado del proyector"
+      },
+      "description": {
+        "en": "Read the current power status of the projector.",
+        "fr": "Lit l'état d'alimentation actuel du projecteur.",
+        "de": "Liest den aktuellen Stromstatus des Projektors.",
+        "es": "Lee el estado de energía actual del proyector."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State (on/off)",
+            "fr": "État (on/off)",
+            "de": "Zustand (on/off)",
+            "es": "Estado (on/off)"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Phase",
+            "fr": "Phase",
+            "de": "Phase",
+            "es": "Fase"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "projector",
+      "label": {
+        "en": "Projector",
+        "fr": "Projecteur",
+        "de": "Projektor",
+        "es": "Proyector"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Projector status with turn on and turn off buttons.",
+        "fr": "État du projecteur avec boutons allumer et éteindre.",
+        "de": "Projektorstatus mit Ein- und Aus-Schaltflächen.",
+        "es": "Estado del proyector con botones de encender y apagar."
+      },
+      "icon": "monitor",
       "action_timeout_seconds": 15
     }
   ]
