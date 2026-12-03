@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the Sony Projector integration, created from the Gladys JavaScript template: turn a Sony projector on or off and read its state locally over SDCP (power switch, polled state).
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather driver, demo scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-sony-projector/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-sony-projector/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-sony-projector/releases/tag/v1.1.0

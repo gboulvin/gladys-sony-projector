@@ -8,8 +8,8 @@
     "de": "Sony-Projektoren: ein-, ausschalten und Status im lokalen Netzwerk abfragen",
     "es": "Proyectores Sony: encender, apagar y consultar el estado por la red local"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-sony-projector:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-sony-projector:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-sony-projector/main/cover.png",
   "categories": ["multimedia"],
